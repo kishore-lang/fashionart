@@ -1,6 +1,5 @@
 import { HeroSection } from "@/components/home/HeroSection";
 import { HomeImageCarousel } from "@/components/home/HomeImageCarousel";
-import { InteractivePatternStudio } from "@/components/home/InteractivePatternStudio";
 import { WhyChooseUs } from "@/components/home/WhyChooseUs";
 import { FeaturedCourses } from "@/components/home/FeaturedCourses";
 import { StatsSection } from "@/components/home/StatsSection";
@@ -16,34 +15,31 @@ export default function HomePage() {
       {/* 1. Hero */}
       <HeroSection />
 
-      {/* 2. Campus & Atelier Image Carousel */}
-      <HomeImageCarousel />
-
-      {/* 3. Interactive 3D & 2D Pattern Drafting Studio (TailorNova CAD) */}
-      <InteractivePatternStudio />
-
-      {/* 4. Why Choose Us */}
-      <WhyChooseUs />
-
-      {/* 5. Featured Courses */}
+      {/* 2. Featured Designing & Tailoring Courses */}
       <FeaturedCourses />
 
-      {/* 6. Achievements Counter (Count-up) */}
+      {/* 3. Achievements Counter (Count-up) */}
       <StatsSection />
 
-      {/* 7. World Record Banner (URF 2022) */}
+      {/* 4. World Record Banner (URF 2022) */}
       <WorldRecordBanner />
 
-      {/* 8. Founder Section */}
+      {/* 5. Campus & Atelier Image Carousel */}
+      <HomeImageCarousel />
+
+      {/* 6. Founder Section */}
       <FounderSection />
 
-      {/* 9. Trending Instagram Reels & Alumni Boutiques */}
+      {/* 7. Why Choose Us */}
+      <WhyChooseUs />
+
+      {/* 8. Trending Instagram Reels & Alumni Ateliers */}
       <InstagramReelsSection />
 
-      {/* 10. Events Timeline */}
+      {/* 9. Events Timeline */}
       <EventsTimeline />
 
-      {/* 11. Testimonials Slider & Instagram Link */}
+      {/* 10. Testimonials Slider & Instagram Link */}
       <TestimonialsSection />
     </>
   );

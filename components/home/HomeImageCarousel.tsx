@@ -34,8 +34,7 @@ const CAROUSEL_SLIDES: CarouselSlide[] = [
     title: "Hands-on Pattern Drafting & Stitching",
     subtitle:
       "Students practice taking accurate body measurements, drafting master paper patterns, and stitching with individual industrial sewing machines at Gandhipuram, Coimbatore.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1400&q=85",
+    imageUrl: "/images/courses/diploma-fashion.jpg",
     linkText: "View Tailoring Syllabus",
     linkHref: "/courses/self-designing-course",
     highlight: "Individual Machines for Every Student",
@@ -45,9 +44,8 @@ const CAROUSEL_SLIDES: CarouselSlide[] = [
     tag: "Haute Couture & Bridal",
     title: "Master Bridal Blouses & Zardosi Aari Work",
     subtitle:
-      "Intricate hand embroidery training covering 79 stitch types, French knots, cutwork, 3D floral motifs, and bridal necklines on cot frames.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1400&q=85",
+      "Intricate hand embroidery training covering 79 stitch types, French knots, cutwork, floral motifs, and bridal necklines on cot frames.",
+    imageUrl: "/images/courses/advanced-aari.jpg",
     linkText: "Explore Aari Embroidery",
     linkHref: "/courses/advanced-aari-embroidery",
     highlight: "92 Step Systematic Syllabus",
@@ -58,31 +56,29 @@ const CAROUSEL_SLIDES: CarouselSlide[] = [
     title: "URF World Record 2022: 300 Garments in 3 Hours",
     subtitle:
       "50 proud student couturiers from Fashion Art Institute drafted, cut, and stitched 300 complete garments simultaneously, setting an official world record.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1566737236500-c8ac43014a67?auto=format&fit=crop&w=1400&q=85",
+    imageUrl: "/images/gallery/photoshoot-1.webp",
     linkText: "Read Record Story",
     linkHref: "/achievements",
     highlight: "Official URF Certificate & Medal",
   },
   {
     id: 4,
-    tag: "Next-Gen Fashion Tech",
-    title: "3D CAD Fashion Simulation & Digital Drafting",
+    tag: "Govt-Certified Convocation",
+    title: "Official Graduation & Boutique Launch Readiness",
     subtitle:
-      "Experience modern digital fashion illustration: from 2D flat sketches to 3D mannequin draping and automated sewing pattern generation.",
-    imageUrl: "/images/cad-pattern-studio.png",
-    linkText: "Try Interactive Studio",
-    linkHref: "#pattern-studio",
-    highlight: "TailorNova-Style 3D Pattern CAD",
+      "Graduates receive Central Government authorised certificates during our grand annual convocation ceremony, ready to establish thriving boutiques.",
+    imageUrl: "/images/gallery/convocation-1.webp",
+    linkText: "Explore Graduate Gallery",
+    linkHref: "/gallery",
+    highlight: "Nationally Accredited Certification",
   },
   {
     id: 5,
-    tag: "Student Showcase & Convocation",
+    tag: "Student Showcase & Runway",
     title: "Annual Fashion Art Fest Runway Exhibition",
     subtitle:
       "Our graduates showcase original Indo-Western collections on the runway, graduating with Central Govt accredited vocational certifications.",
-    imageUrl:
-      "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1400&q=85",
+    imageUrl: "/images/gallery/fashionshow-1.webp",
     linkText: "Vote in Student Contest",
     linkHref: "/contest",
     highlight: "100% Placement & Boutique Setup",

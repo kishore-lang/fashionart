@@ -92,13 +92,13 @@ export function StatsSection() {
     <section
       id="achievements"
       ref={ref}
-      className="py-20 bg-[#4A2511] text-[#FBF6EE] relative overflow-hidden"
+      className="py-12 sm:py-16 bg-[#4A2511] text-[#FBF6EE] relative overflow-hidden"
     >
       {/* Decorative gradient overlay */}
       <div className="absolute inset-0 bg-[radial-gradient(#E8B520_1px,transparent_1px)] [background-size:24px_24px] opacity-10" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 space-y-2.5">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#E8B520]/20 text-[#E8B520] text-xs font-semibold uppercase tracking-wider">
             <Award className="w-3.5 h-3.5" />
             <span>Proven Excellence</span>
@@ -112,13 +112,13 @@ export function StatsSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
           {STATS.map((stat) => {
             const Icon = stat.icon;
             return (
               <div
                 key={stat.label}
-                className="bg-white/5 backdrop-blur-md rounded-2xl p-8 border border-white/10 hover:border-[#E8B520]/50 transition-all duration-300 text-center flex flex-col items-center group"
+                className="bg-white/5 backdrop-blur-md rounded-2xl p-4 sm:p-7 border border-white/10 hover:border-[#E8B520]/50 transition-all duration-300 text-center flex flex-col items-center group"
               >
                 <div className="w-12 h-12 rounded-xl bg-[#E8B520]/15 flex items-center justify-center text-[#E8B520] mb-5 group-hover:scale-110 transition-transform">
                   <Icon className="w-6 h-6" />

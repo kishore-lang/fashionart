@@ -53,10 +53,10 @@ const REASONS = [
 
 export function WhyChooseUs() {
   return (
-    <section className="py-20 bg-white/60 relative overflow-hidden">
+    <section className="py-12 sm:py-16 bg-white/60 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12 space-y-2.5">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#E8B520]/15 text-[#8F6C07] text-xs font-semibold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Why Choose Fashion Art</span>
@@ -71,7 +71,7 @@ export function WhyChooseUs() {
         </div>
 
         {/* 6 Grid Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-7">
           {REASONS.map((item, idx) => {
             const Icon = item.icon;
             return (
@@ -82,7 +82,7 @@ export function WhyChooseUs() {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: idx * 0.1 }}
                 whileHover={{ y: -6 }}
-                className="bg-white rounded-2xl p-8 border border-[#4A2511]/10 shadow-soft hover:shadow-soft-lg hover:border-[#E8B520]/40 transition-all duration-300 flex flex-col justify-between group"
+                className="bg-white rounded-2xl p-5 sm:p-7 border border-[#4A2511]/10 shadow-soft hover:shadow-soft-lg hover:border-[#E8B520]/40 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <div className="w-13 h-13 w-12 h-12 rounded-xl bg-[#F4DCD6]/70 group-hover:bg-[#E8B520]/20 flex items-center justify-center text-[#4A2511] group-hover:text-[#4A2511] transition-colors mb-6 shadow-sm">

@@ -4,12 +4,12 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { motion } from "framer-motion";
 import {
   Menu,
   X,
   Sparkles,
   PhoneCall,
-  Shield,
   Home,
   BookOpen,
   Trophy,
@@ -36,6 +36,7 @@ export function Navbar() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,9 +46,10 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu on route change
+  // Reset pending indicator & close mobile menu when route finishes changing
   useEffect(() => {
     setMobileMenuOpen(false);
+    setPendingHref(null);
   }, [pathname]);
 
   // Lock body scroll when mobile menu is open
@@ -62,21 +64,39 @@ export function Navbar() {
     };
   }, [mobileMenuOpen]);
 
+  const activeHref = pendingHref ?? pathname;
+  const isNavigating = pendingHref !== null && pendingHref !== pathname;
+
   return (
     <>
       <header
-        className={`sticky top-0 z-50 w-full transition-all duration-200 bg-[#FBF6EE] ${
+        className={`sticky top-0 z-50 w-full select-none transition-all duration-300 bg-[#FBF6EE]/95 backdrop-blur-md ${
           isScrolled
             ? "shadow-md py-2 border-b border-[#4A2511]/15"
             : "py-2.5 sm:py-3.5 border-b border-[#4A2511]/10"
         }`}
       >
+        {/* Top Smooth Gold Progress Bar during route transition */}
+        <div className="absolute top-0 left-0 right-0 h-[2.5px] overflow-hidden pointer-events-none">
+          {isNavigating && (
+            <motion.div
+              initial={{ x: "-100%" }}
+              animate={{ x: "100%" }}
+              transition={{ repeat: Infinity, duration: 1.0, ease: "easeInOut" }}
+              className="h-full w-1/2 bg-gradient-to-r from-transparent via-[#E8B520] to-transparent"
+            />
+          )}
+        </div>
+
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between w-full gap-3">
             {/* Logo */}
             <Link
               href="/"
-              className="flex items-center gap-2 shrink-0 py-1 touch-manipulation"
+              onClick={() => {
+                if (pathname !== "/") setPendingHref("/");
+              }}
+              className="flex items-center gap-2 shrink-0 py-1 touch-manipulation select-none"
               aria-label="Fashion Art Institute Home"
             >
               <Image
@@ -89,24 +109,48 @@ export function Navbar() {
               />
             </Link>
 
-            {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+            {/* Desktop Navigation Links with Smooth Sliding Pill */}
+            <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5 relative">
               {NAV_LINKS.map((link) => {
                 const isActive =
                   link.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(link.href);
+                    ? activeHref === "/"
+                    : activeHref.startsWith(link.href);
+                const isLoadingThis =
+                  pendingHref === link.href && pathname !== link.href;
+
                 return (
                   <Link
                     key={link.label}
                     href={link.href}
-                    className={`px-3 py-2 rounded-xl text-sm font-medium transition-all duration-150 touch-manipulation ${
+                    prefetch={true}
+                    onClick={() => {
+                      if (pathname !== link.href) {
+                        setPendingHref(link.href);
+                      }
+                    }}
+                    className={`relative px-3.5 py-2 rounded-xl text-sm font-medium transition-colors duration-200 touch-manipulation select-none ${
                       isActive
-                        ? "text-[#4A2511] font-bold bg-[#4A2511]/10 shadow-inner"
-                        : "text-[#4A2511] hover:text-[#8F6C07] hover:bg-[#4A2511]/5"
+                        ? "text-[#4A2511] font-bold"
+                        : "text-[#4A2511]/85 hover:text-[#8F6C07]"
                     }`}
                   >
-                    {link.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="navbar-active-pill"
+                        transition={{
+                          type: "spring",
+                          stiffness: 420,
+                          damping: 32,
+                        }}
+                        className={`absolute inset-0 rounded-xl border ${
+                          isLoadingThis
+                            ? "bg-[#E8B520]/25 border-[#E8B520]/60 animate-pulse"
+                            : "bg-[#4A2511]/10 border-[#E8B520]/30 shadow-inner"
+                        }`}
+                      />
+                    )}
+                    <span className="relative z-10">{link.label}</span>
                   </Link>
                 );
               })}
@@ -114,8 +158,18 @@ export function Navbar() {
 
             {/* Action CTAs: Desktop */}
             <div className="hidden lg:flex items-center gap-3">
-              <Link href="/courses">
-                <Button variant="gold" size="sm" className="gap-1.5 shadow-sm touch-manipulation">
+              <Link
+                href="/courses"
+                prefetch={true}
+                onClick={() => {
+                  if (pathname !== "/courses") setPendingHref("/courses");
+                }}
+              >
+                <Button
+                  variant="gold"
+                  size="sm"
+                  className="gap-1.5 shadow-sm touch-manipulation select-none"
+                >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Explore Courses</span>
                 </Button>
@@ -144,7 +198,7 @@ export function Navbar() {
 
       {/* Mobile Drawer Overlay */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 flex flex-col">
+        <div className="lg:hidden fixed inset-0 z-50 flex flex-col select-none">
           {/* Backdrop */}
           <div
             className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
@@ -178,15 +232,19 @@ export function Navbar() {
               {NAV_LINKS.map((link) => {
                 const isActive =
                   link.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(link.href);
+                    ? activeHref === "/"
+                    : activeHref.startsWith(link.href);
                 const Icon = link.icon;
 
                 return (
                   <Link
                     key={link.label}
                     href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
+                    prefetch={true}
+                    onClick={() => {
+                      if (pathname !== link.href) setPendingHref(link.href);
+                      setMobileMenuOpen(false);
+                    }}
                     className={`w-full min-h-[50px] px-4 py-3 rounded-2xl flex items-center justify-between text-base font-semibold transition-all touch-manipulation active:scale-[0.98] ${
                       isActive
                         ? "bg-[#4A2511] text-[#E8B520] shadow-md"
@@ -196,7 +254,9 @@ export function Navbar() {
                     <div className="flex items-center gap-3">
                       <div
                         className={`p-2 rounded-xl ${
-                          isActive ? "bg-[#E8B520] text-[#4A2511]" : "bg-[#FBF6EE] text-[#4A2511]"
+                          isActive
+                            ? "bg-[#E8B520] text-[#4A2511]"
+                            : "bg-[#FBF6EE] text-[#4A2511]"
                         }`}
                       >
                         <Icon className="w-5 h-5" />
@@ -217,10 +277,17 @@ export function Navbar() {
             <div className="p-4 pt-2 border-t border-[#4A2511]/10 bg-white/60 space-y-2">
               <Link
                 href="/contact"
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={() => {
+                  if (pathname !== "/contact") setPendingHref("/contact");
+                  setMobileMenuOpen(false);
+                }}
                 className="block w-full"
               >
-                <Button variant="gold" size="lg" className="w-full justify-center gap-2 text-base touch-manipulation">
+                <Button
+                  variant="gold"
+                  size="lg"
+                  className="w-full justify-center gap-2 text-base touch-manipulation"
+                >
                   <PhoneCall className="w-5 h-5" />
                   <span>Enquire for Admission</span>
                 </Button>
